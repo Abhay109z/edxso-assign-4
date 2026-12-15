@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EDXSO Discovery Export Schema",
+  "description": "Traceable JSON output schema for EDXSO LinkedIn School Influencer Discovery runs.",
+  "type": "object",
+  "required": ["schemaVersion", "exportedAt", "runMetadata", "posts", "rankedCommenters"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "exportedAt": { "type": "string", "format": "date-time" },
+    "runMetadata": {
+      "type": "object",
+      "required": [
+        "runId",
+        "searchPhrase",
+        "sourceMode",
+        "sourceDisclosure",
+        "createdAt",
+        "models",
+        "rankingWeights",
+        "summary"
+      ],
+      "properties": {
+        "runId": { "type": "string" },
+        "searchPhrase": { "type": "string" },
+        "sourceMode": { "type": "string", "enum": ["test_dataset", "supplied_data"] },
+        "sourceDisclosure": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "models": {
+          "type": "object",
+          "properties": {
+            "embeddingModel": { "type": "string" },
+            "classificationModel": { "type": "string" },
+            "discoveryMethod": { "type": "string" }
+          }
+        },
+        "rankingWeights": {
+          "type": "object",
+          "properties": {
+            "embedding": { "type": "number", "minimum": 0, "maximum": 1 },
+            "llmContext": { "type": "number", "minimum": 0, "maximum": 1 },
+            "engagement": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "discoveredPosts": { "type": "integer" },
+            "rawCommentEvents": { "type": "integer" },
+            "uniqueDeduplicatedCommenters": { "type": "integer" },
+            "highRelevanceCount": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "posts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "url", "authorName", "publishedDate", "snippet", "sourceType"],
+        "properties": {
+          "id": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "authorName": { "type": "string" },
+          "authorHeadline": { "type": "string" },
+          "publishedDate": { "type": "string" },
+          "snippet": { "type": "string" },
+          "phraseMatch": { "type": "string" },
+          "sourceType": { "type": "string", "enum": ["labelled_test_dataset", "user_supplied"] },
+          "commentCount": { "type": "integer" }
+        }
+      }
+    },
+    "rankedCommenters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rank",
+          "name",
+          "profileUrl",
+          "currentRole",
+          "organisation",
+          "location",
+          "postIds",
+          "engagements",
+          "relevanceScore",
+          "relevanceTier",
+          "embeddingScore",
+          "llmContextScore",
+          "engagementScore",
+          "ecosystemIndicators",
+          "explanation"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "rank": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string" },
+          "profileUrl": { "type": "string", "format": "uri" },
+          "currentRole": { "type": "string" },
+          "organisation": { "type": "string" },
+          "location": { "type": "string" },
+          "headline": { "type": "string" },
+          "postIds": { "type": "array", "items": { "type": "string" } },
+          "engagements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["postId", "postUrl", "postAuthor", "commentText", "commentedAt"],
+              "properties": {
+                "postId": { "type": "string" },
+                "postUrl": { "type": "string", "format": "uri" },
+                "postAuthor": { "type": "string" },
+                "commentText": { "type": "string" },
+                "commentedAt": { "type": "string" }
+              }
+            }
+          },
+          "relevanceScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "relevanceTier": { "type": "string", "enum": ["High", "Moderate", "Low"] },
+          "embeddingScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "llmContextScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "engagementScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "matchedTargetPersona": { "type": "string" },
+          "ecosystemIndicators": { "type": "array", "items": { "type": "string" } },
+          "multiSchoolReach": { "type": "string", "enum": ["High", "Medium", "Low", "Unclear"] },
+          "explanation": { "type": "string" },
+          "outreachAngle": { "type": "string" }
+        }
+      }
+    }
+  }
+}

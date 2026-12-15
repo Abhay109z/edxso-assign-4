@@ -1,0 +1,6 @@
+{
+  "name": "EDXSO Discovery",
+  "description": "AI-powered LinkedIn school influencer discovery and semantic ranking workbench for K-12 outreach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
